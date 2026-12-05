@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import navLogo from "../assets/logo-only-blue-on-white.svg";
+
+const links = [
+  { href: "/about/", label: "About" },
+  { href: "/records/", label: "Records" },
+  { href: "/roster/", label: "Roster" },
+  { href: "/news/", label: "News" },
+  { href: "/meet/", label: "XC Classic" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const isActive = (href: string) =>
+  href === "/"
+    ? Astro.url.pathname === "/"
+    : Astro.url.pathname.startsWith(href);
+---
+
+<nav>
+  <ul>
+    <li>
+      <a href="/" class="nav-logo-link">
+        <Image src={navLogo} alt="Home" class="nav-logo" loading="eager" />
+      </a>
+    </li>
+    {links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

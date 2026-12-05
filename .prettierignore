@@ -1,2 +1,5 @@
 **/*.md
 **/*.min.js
+.astro/
+.cache/
+dist/
