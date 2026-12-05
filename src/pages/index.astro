@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import oldGoatLogo from "../assets/old-goat-plus-logo.svg";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import dscf0085 from "../assets/images/DSCF0085.JPG";
+import dscf0125 from "../assets/images/DSCF0125.JPG";
+import dscf0365 from "../assets/images/DSCF0365.JPG";
+import dscf0390 from "../assets/images/DSCF0390.JPG";
+import dsc7018 from "../assets/images/DSC_7018.JPG";
+import dsc7520 from "../assets/images/DSC_7520.JPG";
+import fans from "../assets/images/fans.JPG";
+import hands from "../assets/images/hands.JPG";
+import handsIn from "../assets/images/hands_in.JPG";
+import huddle from "../assets/images/huddle.JPG";
+import tent from "../assets/images/tent.JPG";
+
+const gallery = [
+  { src: huddle, alt: "Old Goat Track Club team huddle" },
+  { src: dscf0365, alt: "Old Goat Track Club runners at a meet" },
+  { src: dscf0085, alt: "Old Goat Track Club runners on the course" },
+  { src: dscf0125, alt: "Old Goat Track Club runners at a meet" },
+  { src: tent, alt: "Old Goat Track Club tent" },
+  { src: dsc7018, alt: "Old Goat Track Club runners at a meet" },
+  { src: dsc7520, alt: "Old Goat Track Club runners at a meet" },
+  { src: dscf0390, alt: "Old Goat Track Club runners at a meet" },
+  { src: fans, alt: "Old Goat Track Club fans cheering" },
+  { src: handsIn, alt: "Old Goat Track Club hands in" },
+  { src: hands, alt: "Old Goat Track Club hands" },
+];
+---
+
+<BaseLayout
+  title="Old Goat Track Club"
+  description="Old Goat Track Club is a New England running club for track, cross country, road, and trail athletes."
+>
+  <section class="hero">
+    <h1>Welcome to the Old Goat Track Club</h1>
+    <Image
+      src={oldGoatLogo}
+      alt="Old Goat Track Club Logo"
+      class="home-logo"
+      loading="eager"
+    />
+    <p class="tagline">Run Fast, Train Hard, Have Fun</p>
+    <p class="intro">
+      Interested in joining a meetup, or racing in OGTC kit?
+      <a href="/contact/">Contact us!</a>
+    </p>
+
+    <br />
+    <div class="home-grid-container home-grid-container-fill">
+      {gallery.map((image) => (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          class="home-grid-element"
+          widths={[320, 480, 640]}
+          sizes="(max-width: 700px) 90vw, 400px"
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
