@@ -11,15 +11,18 @@
     "build": "astro build",
     "preview": "astro preview --port 8000 --host",
     "check": "astro check",
+    "check:sheet": "tsx scripts/check-sheet.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format-watch": "onchange --await-write-finish 10000 \"**/*\" -- prettier --write --ignore-unknown {{changed}}"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
     "onchange": "^7.1.0",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^1.1.2",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },
   "dependencies": {
