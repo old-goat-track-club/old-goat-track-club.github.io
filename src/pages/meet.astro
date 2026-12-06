@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import courseMap from "../assets/OGTCMAP2.png";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Old Goat Track Club - Home Meet"
+  description="Race information for the Old Goat Track Club XC Classic at Waters Farm in Sutton, MA."
+>
+  <h1 class="section-title">OGTC XC Classic</h1>
+
+  <section class="meet-info">
+    <h2>Race Information</h2>
+    <div class="meet-details">
+      <p>
+        <strong>Date:</strong> Sunday August 23rd, 2026
+      </p>
+      <p>
+        <strong>Location:</strong> Waters Farm, Sutton, MA
+      </p>
+      <p>
+        <strong>Schedule:</strong>
+      </p>
+      <ul>
+        <li>Women's 5k - 10:00 AM</li>
+        <li>Men's 5k - 11:00 AM</li>
+        <li>Awards (Theater) - 15 minutes after final men's competitor</li>
+      </ul>
+      <p>
+        For any questions, reach out to the club via the
+        <a href="/contact/">Contact</a> page
+      </p>
+    </div>
+
+    <div class="registration-info">
+      <h2>Registration</h2>
+      <p>
+        <strong>Registration for the 2026 race is closed.</strong> The race was
+        held Sunday, August 23rd, 2026. Check back here for the 2027 race date
+        and registration.
+      </p>
+      <p>
+        Race page and results:
+        <a href="https://runsignup.com/Race/MA/Sutton/OldGoatTrackClubXCClassic">
+          Old Goat Track Club XC Classic on RunSignup
+        </a>
+      </p>
+    </div>
+
+    <div class="course-map">
+      <h2>Course Map</h2>
+      <Image
+        src={courseMap}
+        alt="OGTC XC Classic course map"
+        widths={[800, 1200, 1600]}
+        sizes="(max-width: 800px) 100vw, 800px"
+        format="webp"
+        quality={95}
+        style="max-width: 100%; height: auto;"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </section>
+</BaseLayout>

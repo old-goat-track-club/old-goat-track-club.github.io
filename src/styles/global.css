@@ -297,7 +297,7 @@ main {
 
 /* News Page Styles */
 .news-content {
-  max-width: 600px;
+  max-width: 1000px;
   margin: 2rem auto;
   padding: 0 1rem;
 }
@@ -306,6 +306,13 @@ main {
   margin: 2rem 0;
   display: flex;
   justify-content: center;
+}
+
+.instagram-embed blockquote,
+.instagram-embed iframe {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 /* Footer */
