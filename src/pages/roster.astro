@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import RosterCard from "../components/RosterCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getRosterPhoto, type RosterPhoto } from "../lib/roster-photos";
+
+type Team = "men" | "women";
+type RosterCardData = {
+  athlete: CollectionEntry<"roster">;
+  photo: RosterPhoto;
+};
+
+const roster = await getCollection("roster");
+
+const makeCards = (team: Team): RosterCardData[] =>
+  roster
+    .filter((athlete) => athlete.data.team === team)
+    .sort((a, b) => a.data.name.localeCompare(b.data.name))
+    .map((athlete) => ({
+      athlete,
+      photo: getRosterPhoto(team, athlete.data.slug),
+    }));
+
+const cardsByTeam: Record<Team, RosterCardData[]> = {
+  men: makeCards("men"),
+  women: makeCards("women"),
+};
+
+const fallbackCount = [...cardsByTeam.men, ...cardsByTeam.women].filter(
+  (card) => card.photo.isFallback,
+).length;
+
+console.info(
+  `Roster: ${roster.length} athletes, ${fallbackCount} using goat-head fallback.`,
+);
+---
+
+<BaseLayout
+  title="Old Goat Track Club - Roster"
+  description="Meet the Old Goat Track Club roster for the men's and women's teams."
+>
+  <h1 class="section-title" id="top">
+    Team Roster
+  </h1>
+
+  <p>
+    Jump to:
+    <a href="#men">Men's Team</a> |<a href="#women">Women's Team</a>
+  </p>
+
+  <div class="grey-bar"></div>
+
+  <p>
+    Want to update your roster card? Send us a message!
+    <a href="/contact/">Contact Us</a>
+  </p>
+
+  <h2 class="section-subtitle" id="men">
+    Men's Team
+  </h2>
+  <div class="roster-grid">
+    {cardsByTeam.men.map(({ athlete, photo }) => (
+      <RosterCard athlete={athlete.data} photo={photo.src} />
+    ))}
+  </div>
+
+  <div class="grey-bar"></div>
+
+  <h2 class="section-subtitle" id="women">
+    Women's Team <a href="#top">(Back to Top ↑ )</a>
+  </h2>
+  <div class="roster-grid">
+    {cardsByTeam.women.map(({ athlete, photo }) => (
+      <RosterCard athlete={athlete.data} photo={photo.src} />
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>(".athlete-card");
+
+  for (const card of cards) {
+    const toggle = () => card.classList.toggle("flipped");
+
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle();
+      }
+    });
+  }
+</script>
