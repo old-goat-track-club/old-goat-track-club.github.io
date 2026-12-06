@@ -1,8 +1,8 @@
-name: Astro CI
+name: CI
 
 on:
   pull_request:
-    branches: [astro]
+    branches: [astro, main]
 
 jobs:
   build:
@@ -23,6 +23,9 @@ jobs:
 
       - name: Check formatting
         run: npm run format:check
+
+      - name: Validate sheet data
+        run: npm run check:sheet
 
       - name: Type check
         run: npm run check
