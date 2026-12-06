@@ -308,6 +308,12 @@ main {
   justify-content: center;
 }
 
+.instagram-embed blockquote {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
 /* Footer */
 footer {
   background-color: var(--primary-color);
