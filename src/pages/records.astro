@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import RecordsTable from "../components/RecordsTable.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const records = (await getCollection("records")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Old Goat Track Club - Records"
+  description="Club records for the Old Goat Track Club across cross country, road and trail, outdoor track, and indoor track."
+>
+  <h1 class="section-title" id="top">
+    Club Records
+  </h1>
+  Jump to:
+  <ul>
+    {records.map((category) => (
+      <li>
+        <a href={`#${category.data.anchor}`}>{category.data.title}</a>
+        <br />
+      </li>
+    ))}
+  </ul>
+  <div class="grey-bar"></div>
+  <p>
+    See a record you beat? Send us a message!
+    <a href="/contact/">Contact Us</a>
+  </p>
+  <br />
+  <p>Must have raced in OGTC gear.</p>
+  {records.map((category) => (
+    <section class="records-container" id={category.data.anchor}>
+      <h2 class="section-title">
+        {category.data.title} <a href="#top">(Back to Top ↑ )</a>
+      </h2>
+      <RecordsTable rows={category.data.rows} />
+    </section>
+  ))}
+</BaseLayout>

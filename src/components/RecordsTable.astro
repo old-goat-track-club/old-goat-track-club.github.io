@@ -1,0 +1,36 @@
+---
+import type { RecordRow } from "../lib/sheets";
+
+interface Props {
+  rows: RecordRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<table class="schedule-table">
+  <thead>
+    <tr>
+      <th scope="col">Men's Record</th>
+      <th scope="col">Event</th>
+      <th scope="col">Women's Record</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <td>
+          <div class="record-holder">{row.men.holder}</div>
+          <span class="record-time">{row.men.mark}</span>
+          <span class="record-date">{row.men.date}</span>
+        </td>
+        <td class="event-name">{row.event}</td>
+        <td>
+          <div class="record-holder">{row.women.holder}</div>
+          <span class="record-time">{row.women.mark}</span>
+          <span class="record-date">{row.women.date}</span>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
