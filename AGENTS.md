@@ -1,8 +1,10 @@
 # AGENTS.md
 
 Static club website for the Old Goat Track Club, built with **Astro** and served
-from `dist/` by GitHub Pages at `ogtc.net` (via `public/CNAME`). There is no
-runtime server and no browser-side Google Sheets fetching.
+from `dist/` by GitHub Pages at `ogtc.net`. The custom domain is configured in
+the repository's Pages settings; `public/CNAME` is included in the artifact but
+does not itself configure the domain. There is no runtime server and no
+browser-side Google Sheets fetching.
 
 ## Requirements
 
@@ -51,7 +53,8 @@ manually with `--reason completed` when appropriate.
 - `src/components/` — header, nav, footer, social links, SEO, roster card,
   records table, Instagram embed.
 - `src/assets/` — imported images. Astro processes and hashes these.
-- `public/` — copied verbatim: `CNAME`, `robots.txt`, `favicon.ico`.
+- `public/` — copied verbatim: `CNAME`, `robots.txt`, `favicon.ico`, and the
+  temporary legacy redirect stubs in `public/src/`.
 - `src/styles/global.css` — global stylesheet imported by the layout.
 - `src/content.config.ts` — roster and records content collections.
 - `src/lib/sheets.ts` — sheet fetching, parsing, slug generation, validation.
@@ -106,9 +109,14 @@ fails and the previous Pages deployment stays live.
 - `.github/workflows/deploy.yaml` runs on pushes to `main`, hourly on a schedule,
   and via `workflow_dispatch`.
 - GitHub Pages source must be **GitHub Actions**, not “Deploy from a branch.”
-- `public/CNAME` keeps `ogtc.net`; the custom domain stays configured in Pages
-  settings.
+- The `ogtc.net` custom domain is a Pages setting. `public/CNAME` is included in
+  the artifact but does not restore the domain if the setting is cleared.
 - The hourly schedule picks up sheet edits without any Google Apps Script.
+  GitHub disables scheduled workflows after 60 days without repository activity;
+  if that happens, run the deploy workflow manually.
+- The `legacy-site` branch points at the last branch-published legacy commit.
+  Switch Pages to that branch for an immediate rollback if the Actions cutover
+  fails.
 
 ## Gotchas
 

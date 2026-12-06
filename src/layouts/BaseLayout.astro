@@ -8,9 +8,11 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  canonical?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, canonical, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,7 +20,12 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <Seo title={title} description={description} />
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical}
+      noindex={noindex}
+    />
     <link rel="icon" href="/favicon.ico" />
   </head>
 

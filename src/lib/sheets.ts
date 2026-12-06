@@ -177,6 +177,7 @@ export async function fetchSheet(tab: string): Promise<string[][]> {
     try {
       const response = await fetch(gvizUrl(tab), {
         headers: { "Cache-Control": "no-cache" },
+        signal: AbortSignal.timeout(15_000),
       });
 
       if (!response.ok) {

@@ -3,16 +3,25 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  canonical?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  canonical: canonicalPath,
+  noindex,
+} = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(Astro.url.pathname, site);
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, site);
 const ogImage = image ? new URL(image, site) : undefined;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
 
 <meta property="og:type" content="website" />

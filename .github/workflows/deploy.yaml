@@ -9,8 +9,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: pages
@@ -19,6 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -29,6 +29,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - name: Restore sheet cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/sheets
+          key: sheets-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: sheets-${{ runner.os }}-
 
       - name: Install
         run: npm ci
@@ -47,6 +54,11 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      pages: write
+      id-token: write
 
     environment:
       name: github-pages

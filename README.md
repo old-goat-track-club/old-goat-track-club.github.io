@@ -74,12 +74,19 @@ Pushes to `main` deploy through GitHub Actions. The site is also rebuilt hourly
 to pick up sheet changes, and can be rebuilt manually from the Actions tab.
 
 GitHub Pages must use **GitHub Actions** as its source. The deployed artifact is
-`dist/`, and `public/CNAME` keeps the `ogtc.net` custom domain.
+`dist/`, and `public/CNAME` is included in the artifact. The `ogtc.net` custom
+domain is a repository Pages setting; `public/CNAME` does not restore it if the
+setting is cleared.
+
+GitHub disables scheduled workflows after 60 days without repository activity.
+If the hourly rebuild stops, run the deploy workflow manually from the Actions
+tab.
 
 ## Contribution flow
 
 1. Create a branch.
 2. Make changes.
-3. Run `npm run format:check`, `npm run check`, and `npm run build`.
+3. Run `npm run format:check`, `npm run check:sheet`, `npm run check`, and
+   `npm run build`.
 4. Push and open a PR.
 5. Get review.
