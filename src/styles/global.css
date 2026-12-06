@@ -308,7 +308,8 @@ main {
   justify-content: center;
 }
 
-.instagram-embed blockquote {
+.instagram-embed blockquote,
+.instagram-embed iframe {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
