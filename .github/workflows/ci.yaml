@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [astro, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Restore sheet cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/sheets
+          key: sheets-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: sheets-${{ runner.os }}-
+
+      - name: Install
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Validate sheet data
+        run: npm run check:sheet
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
