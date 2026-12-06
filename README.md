@@ -1,78 +1,92 @@
 # old-goat-track-club.github.io
 
-Official website for OGTC
+Official website for the Old Goat Track Club, built with Astro and served as a
+static site at [ogtc.net](https://ogtc.net).
 
+## Requirements
 
-## Development steps
+- Node.js `>=22.23.4`
+- npm
 
-1. Clone the repo (use GitHub Desktop if inexperienced)
-2. Create a branch
-3. Make changes
-4. Push to branch
-5. Create PR
-6. Get reviews
+## Development
 
-## Testing instructions
-
-### Docker method (Reccommended)
-
-I suggest using this method because it removes any issues with installation versions - Alex
-
-Docker is a prerequisite, please follow the [installation instructions](https://docs.docker.com/desktop/).
-
-#### Running the site
-
-In VS Code, open a new Terminal and run the command:
-
+```sh
+npm ci
+npm run dev
 ```
+
+The site runs at `http://localhost:8000`.
+
+### Docker method
+
+Docker is optional. If you use it:
+
+```sh
 docker compose up -d
 ```
 
-This will create 2 containers:
+- `ogtc-dev` runs the Astro dev server on port 8000.
+- `ogtc-watch` auto-formats changed files. It can conflict with editor saves.
 
-- `ogtc-dev` is the main developer container
-    - Go to `localhost:8000` in a web browser to see the site.
-- `ogtc-watch` is the format watcher container.
-    - Some time after editing, auto-formats project files.
-    - Can cause saving issues if your editor doesn't refresh the file before your next edit.
+Stop the containers with:
 
-To stop the containers, run the command
-
-```
+```sh
 docker compose down
 ```
 
-### NPM method
+## Commands
 
-Install `npm` and use `npm run <script>` where `<script>` is one of the scripts from package.json. 
+```sh
+npm run dev          # Astro dev server on :8000
+npm run build        # Build static output to dist/
+npm run preview      # Serve dist/ on :8000
+npm run check        # astro check
+npm run check:sheet  # Validate sheet data and roster photo coverage
+npm run format       # Prettier write
+npm run format:check # Prettier check
+npm run format-watch # Prettier watcher
+```
 
-`dev` will run the vite dev server
+## Content
 
-`format` will run the formatter once
+Roster and records content is pulled from the public Google Sheet at build time.
+The site does not fetch the sheet in the browser.
 
-`format-watch` will start the file watcher that runs the formatter 5 seconds after a file has been saved.
+- Roster tabs: `women_roster`, `men_roster`
+- Records tabs: `records-xc`, `records-road_trail`, `records-outdoor`,
+  `records-indoor`
+- The sheet must remain readable by anyone with the link.
+- `npm run check:sheet` prints row counts and which athletes fall back to the
+  goat-head photo.
 
-### Live Server VS Code Plugin
+Roster photos live at:
 
-This is an option
+```text
+src/assets/roster-photos/<team>/<first-last-slug>.<ext>
+```
 
-### Python one-liner
+Missing or blank photos fall back to `goat-head.png`. The sheet's `FrontPhoto`
+column is ignored and scheduled for removal.
 
-python3 -m http.server 8001
-To develop, clone repo.
-Then from repo root run `npm install`.
-For local dev build `npm run dev`.
+## Deployment
 
-## Image Optimizer Tool
+Pushes to `main` deploy through GitHub Actions. The site is also rebuilt hourly
+to pick up sheet changes, and can be rebuilt manually from the Actions tab.
 
-Make sure your git state is clean, just in case you need to revert. The script will overwrite all existing image files.
+GitHub Pages must use **GitHub Actions** as its source. The deployed artifact is
+`dist/`, and `public/CNAME` is included in the artifact. The `ogtc.net` custom
+domain is a repository Pages setting; `public/CNAME` does not restore it if the
+setting is cleared.
 
-To build the script, run this command:
+GitHub disables scheduled workflows after 60 days without repository activity.
+If the hourly rebuild stops, run the deploy workflow manually from the Actions
+tab.
 
-`docker compose build image-optimizer`
+## Contribution flow
 
-To activate the script in overwrite mode, run this command:
-
-`docker compose run --rm image-optimizer`
-
-It does not resize images (yet), only compresses.
+1. Create a branch.
+2. Make changes.
+3. Run `npm run format:check`, `npm run check:sheet`, `npm run check`, and
+   `npm run build`.
+4. Push and open a PR.
+5. Get review.

@@ -1,0 +1,79 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+type RosterAthlete = CollectionEntry<"roster">["data"];
+
+interface Props {
+  athlete: RosterAthlete;
+  photo: ImageMetadata;
+}
+
+const { athlete, photo } = Astro.props;
+---
+
+<div
+  class="athlete-card"
+  role="button"
+  tabindex="0"
+  aria-label={`${athlete.name} roster card`}
+>
+  <div class="athlete-card-inner">
+    <div class="athlete-card-front">
+      <Image
+        src={photo}
+        alt={`${athlete.name} headshot`}
+        class="athlete-photo"
+        widths={[320, 640, 960]}
+        sizes="(max-width: 768px) 250px, 320px"
+        format="webp"
+        quality={90}
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="athlete-info">
+        <h3>{athlete.name}</h3>
+        <p>{athlete.nickname}</p>
+      </div>
+      <div class="flip-indicator" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="rgba(0,0,0,0.5)"
+        >
+          <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="athlete-card-back">
+      <div class="athlete-details">
+        <p>
+          <strong>Hometown:</strong> {athlete.hometown}
+        </p>
+        <p>
+          <strong>College:</strong> {athlete.college}
+        </p>
+        <p>
+          <strong>Events:</strong> {athlete.events}
+        </p>
+        <p>
+          <strong>PRs:</strong> {athlete.prs}
+        </p>
+        <p>
+          <strong>Quote:</strong> {athlete.quote}
+        </p>
+      </div>
+      <div class="flip-indicator" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="rgba(0,0,0,0.5)"
+        >
+          <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
