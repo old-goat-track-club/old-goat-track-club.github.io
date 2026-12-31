@@ -53,8 +53,7 @@ manually with `--reason completed` when appropriate.
 - `src/components/` — header, nav, footer, social links, SEO, roster card,
   records table, Instagram embed.
 - `src/assets/` — imported images. Astro processes and hashes these.
-- `public/` — copied verbatim: `CNAME`, `robots.txt`, `favicon.ico`, and the
-  temporary legacy redirect stubs in `public/src/`.
+- `public/` — copied verbatim: `CNAME`, `robots.txt`, `favicon.ico`.
 - `src/styles/global.css` — global stylesheet imported by the layout.
 - `src/content.config.ts` — roster and records content collections.
 - `src/lib/sheets.ts` — sheet fetching, parsing, slug generation, validation.
@@ -62,8 +61,8 @@ manually with `--reason completed` when appropriate.
   fallback.
 - `scripts/check-sheet.ts` — data/photo coverage check.
 
-Legacy `/src/*.html` URLs redirect to clean URLs via temporary meta-refresh
-stubs in `public/src/`. Follow-up #58 removes those redirects after indexing.
+Legacy `/src/*.html` URLs were retired after the redirect window and now return
+the custom 404 page. Use the clean URLs.
 
 ## Content and data
 
